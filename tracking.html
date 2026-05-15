@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Tracking | MCHARO TECH</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-page="tracking">
+    <nav class="navbar">
+        <div class="nav-logo"><img src="logo.png" alt="MCHARO TECH"></div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li><a href="tracking.html" class="active"><i class="fas fa-map-marker-alt"></i> Tracking</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li><a href="reminders.html"><i class="fas fa-bell"></i> Reminders</a></li>
+            <li><a href="streams.html"><i class="fas fa-video"></i> Live Streams</a></li>
+            <li><a href="devices.html"><i class="fas fa-microchip"></i> Devices</a></li>
+        </ul>
+        <div class="nav-user">
+            <span id="sessionUser">Admin</span>
+            <a href="index.html" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="tracking-container">
+        <div id="map"></div>
+        <aside class="vehicle-list">
+            <h2>Vehicles</h2>
+            <div id="trackingVehicleList"></div>
+        </aside>
+    </main>
+
+    <div id="notification-container" class="notification-container"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

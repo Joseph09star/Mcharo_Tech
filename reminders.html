@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders | MCHARO TECH</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-page="reminders">
+    <nav class="navbar">
+        <div class="nav-logo"><img src="logo.png" alt="MCHARO TECH"></div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li><a href="tracking.html"><i class="fas fa-map-marker-alt"></i> Tracking</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li><a href="reminders.html" class="active"><i class="fas fa-bell"></i> Reminders</a></li>
+            <li><a href="streams.html"><i class="fas fa-video"></i> Live Streams</a></li>
+            <li><a href="devices.html"><i class="fas fa-microchip"></i> Devices</a></li>
+        </ul>
+        <div class="nav-user">
+            <span id="sessionUser">Admin</span>
+            <a href="index.html" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="reminders-container">
+        <header class="content-header">
+            <h1 class="page-title">Reminders & Service Checklist</h1>
+            <p>Keep maintenance, renewals, and urgent actions visible to the whole fleet team.</p>
+        </header>
+
+        <section id="remindersStats"></section>
+
+        <section class="reminders-grid">
+            <div class="reminders-list" id="remindersList"></div>
+        </section>
+    </main>
+
+    <div id="notification-container" class="notification-container"></div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Devices | MCHARO TECH</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-page="devices">
+    <nav class="navbar">
+        <div class="nav-logo"><img src="logo.png" alt="MCHARO TECH"></div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li><a href="tracking.html"><i class="fas fa-map-marker-alt"></i> Tracking</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li><a href="reminders.html"><i class="fas fa-bell"></i> Reminders</a></li>
+            <li><a href="streams.html"><i class="fas fa-video"></i> Live Streams</a></li>
+            <li><a href="devices.html" class="active"><i class="fas fa-microchip"></i> Devices</a></li>
+        </ul>
+        <div class="nav-user">
+            <div class="settings-menu">
+                <button type="button" class="icon-btn" id="gearIcon" onclick="toggleDropdown()" aria-label="Open settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <div id="settingsDropdown" class="dropdown-content">
+                    <a href="#" onclick="openModal(); return false;"><i class="fas fa-plus-circle"></i> Add Device</a>
+                    <a href="devices.html"><i class="fas fa-edit"></i> Manage Devices</a>
+                </div>
+            </div>
+            <span id="sessionUser">Admin</span>
+            <a href="index.html" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="page-shell">
+        <section class="device-container">
+            <div class="device-header">
+                <h1><i class="fas fa-microchip"></i> Registered Devices</h1>
+                <div class="toolbar">
+                    <input id="deviceSearchBar" type="text" class="search-bar" placeholder="Search IMEI, name, phone, location...">
+                    <button type="button" class="save-btn compact-btn" onclick="openModal()">Add Device</button>
+                </div>
+            </div>
+
+            <div class="device-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Device Name</th>
+                            <th>IMEI Number</th>
+                            <th>Phone Number</th>
+                            <th>Car Type</th>
+                            <th>Device Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="devicesTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="deviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Register New Device - MCHARO TECH</h3>
+                <button class="close icon-btn" type="button" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <form id="deviceForm" class="modal-form">
+                <div class="modal-form-body">
+                    <div class="form-row">
+                        <div class="form-group"><label for="device-name">Device Name</label><input id="device-name" name="name" type="text" required></div>
+                        <div class="form-group"><label for="device-imei">IMEI Number</label><input id="device-imei" name="imei" type="text" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="device-phone">SIM Number</label><input id="device-phone" name="phone" type="text"></div>
+                        <div class="form-group">
+                            <label for="device-protocol">Device Type</label>
+                            <select id="device-protocol" name="deviceType">
+                                <option>GT06 Protocol</option>
+                                <option>Coban</option>
+                                <option>Teltonika</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="vehicle-type">Car Type</label><input id="vehicle-type" name="type" type="text"></div>
+                        <div class="form-group">
+                            <label for="device-status">Status</label>
+                            <select id="device-status" name="status">
+                                <option value="online">Online</option>
+                                <option value="offline">Offline</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="device-fuel">Fuel Today (L)</label><input id="device-fuel" name="fuel" type="number" min="0"></div>
+                        <div class="form-group"><label for="device-speed">Speed (km/h)</label><input id="device-speed" name="speed" type="number" min="0"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="device-location">Location</label><input id="device-location" name="location" type="text"></div>
+                        <div class="form-group"><label for="device-camera">Camera</label><input id="device-camera" name="camera" type="text"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="device-latitude">Latitude</label><input id="device-latitude" name="latitude" type="number" step="any" placeholder="-1.286389"></div>
+                        <div class="form-group"><label for="device-longitude">Longitude</label><input id="device-longitude" name="longitude" type="number" step="any" placeholder="36.817223"></div>
+                    </div>
+                    <div class="form-group"><label for="device-notes">Notes</label><textarea id="device-notes" name="notes" rows="3"></textarea></div>
+                </div>
+                <div class="modal-actions">
+                    <button id="deviceSubmitBtn" type="button" class="save-btn">SAVE DEVICE</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification-container" class="notification-container"></div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
